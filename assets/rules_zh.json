@@ -1,0 +1,122 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12",
+  "thresholds": {
+    "sentence_cv": { "warn": 0.35, "fail": 0.25, "lower_is_better": false },
+    "paragraph_cv": { "warn": 0.45, "fail": 0.30, "lower_is_better": false },
+    "connectors_per_1k": { "warn": 6.0, "fail": 9.0, "lower_is_better": true },
+    "dash_per_para": { "warn": 1.0, "fail": 2.0, "lower_is_better": true },
+    "triads_per_1k": { "warn": 2.0, "fail": 4.0, "lower_is_better": true },
+    "colon_lists_per_1k": { "warn": 1.5, "fail": 3.0, "lower_is_better": true },
+    "ordinal_paras_per_1k": { "warn": 1.0, "fail": 2.5, "lower_is_better": true },
+    "fake_contrast_per_1k": { "warn": 1.0, "fail": 2.5, "lower_is_better": true },
+    "tails_per_1k": { "warn": 1.5, "fail": 3.0, "lower_is_better": true },
+    "inflation_absolutes_per_1k": { "warn": 2.5, "fail": 5.0, "lower_is_better": true },
+    "bold_per_1k": { "warn": 4.0, "fail": 8.0, "lower_is_better": true },
+    "bold_heading_stack_per_1k": { "warn": 1.5, "fail": 3.5, "lower_is_better": true },
+    "abstract_buzzwords_per_1k": { "warn": 3.0, "fail": 6.0, "lower_is_better": true },
+    "generic_verbs_per_1k": { "warn": 3.0, "fail": 6.0, "lower_is_better": true },
+    "degree_adverbs_per_1k": { "warn": 3.0, "fail": 6.0, "lower_is_better": true },
+    "inclusive_enum_per_1k": { "warn": 1.5, "fail": 3.0, "lower_is_better": true },
+    "para_lead_connectors_ratio": { "warn": 0.30, "fail": 0.50, "lower_is_better": true },
+    "repeated_starts_per_1k": { "warn": 1.0, "fail": 2.5, "lower_is_better": true },
+    "timeline_chain_per_1k": { "warn": 1.0, "fail": 2.0, "lower_is_better": true },
+    "opening_cliches_count": { "warn": 0, "fail": 1, "lower_is_better": true },
+    "ritual_bookends_per_1k": { "warn": 1.0, "fail": 2.5, "lower_is_better": true },
+    "vague_attribution_per_1k": { "warn": 1.0, "fail": 2.5, "lower_is_better": true },
+    "formulaic_challenge_per_1k": { "warn": 1.0, "fail": 2.0, "lower_is_better": true },
+    "floating_analysis_per_1k": { "warn": 1.0, "fail": 2.5, "lower_is_better": true },
+    "false_range_per_1k": { "warn": 1.0, "fail": 2.0, "lower_is_better": true },
+    "hedging_cliches_per_1k": { "warn": 1.5, "fail": 3.0, "lower_is_better": true },
+    "single_sentence_closer": { "warn": 0, "fail": 1, "lower_is_better": true },
+    "academic_colloquialisms_count": { "warn": 0, "fail": 0, "lower_is_better": true },
+    "abstract_high_freq_per_1k": { "warn": 5.0, "fail": 9.0, "lower_is_better": true },
+    "citation_alerts_count": { "warn": 0, "fail": 0, "lower_is_better": true }
+  },
+  "connectors": [
+    { "label": "综上所述", "pattern": "综上所述" },
+    { "label": "由此可见", "pattern": "由此可见" },
+    { "label": "总而言之", "pattern": "总而言之" },
+    { "label": "简而言之", "pattern": "简而言之" },
+    { "label": "值得注意的是", "pattern": "值得注意的是" },
+    { "label": "需要指出的是", "pattern": "需要指出的是" },
+    { "label": "需要说明的是", "pattern": "需要说明的是" },
+    { "label": "不难发现", "pattern": "不难发现" },
+    { "label": "毋庸置疑", "pattern": "毋庸置疑" },
+    { "label": "首先", "pattern": "首先" },
+    { "label": "其次", "pattern": "其次" },
+    { "label": "再次", "pattern": "再次" },
+    { "label": "最后", "pattern": "最后(?!一公里|期限|通牒|一天|一次|时刻|阶段)" },
+    { "label": "此外", "pattern": "此外(?![部在观贸行])" },
+    { "label": "然而", "pattern": "(?<![自油安泰坦欣悄蔚戛])然而" },
+    { "label": "尽管如此", "pattern": "尽管如此" },
+    { "label": "与此同时", "pattern": "与此同时" },
+    { "label": "在此基础上", "pattern": "在此基础上" },
+    { "label": "进一步来说", "pattern": "进一步来说" },
+    { "label": "不仅", "pattern": "不仅" },
+    { "label": "而且", "pattern": "而且" },
+    { "label": "既……又……", "pattern": "既[^。！？；\\n]{1,16}又" },
+    { "label": "因此", "pattern": "(?<![基因病])因此(?![次前])" },
+    { "label": "从而", "pattern": "从而" },
+    { "label": "进而", "pattern": "进而" }
+  ],
+  "abstract_buzzwords": [
+    "赋能", "助力", "驱动", "抓手", "闭环", "生态",
+    "维度", "层面", "体系", "格局", "深水区", "新高度"
+  ],
+  "generic_verbs": [
+    "进行了", "开展了", "实现了", "致力于", "旨在"
+  ],
+  "degree_adverbs": [
+    "极大地", "显著地", "有效地", "全面地", "大幅度", "全方位", "多维度"
+  ],
+  "inflation": [
+    "具有重要意义", "势在必行", "大有裨益", "里程碑", "深刻变革", "历史性时刻",
+    "标志着", "见证了", "重要的理论意义", "重要的实践价值", "广阔的应用前景",
+    "良好的应用前景", "提供了新思路", "提供了新的思路", "具有重要价值", "不可忽视", "至关重要"
+  ],
+  "absolutes": [
+    "毫无疑问", "必然", "一定能", "必定", "众所周知"
+  ],
+  "hedging_cliches": [
+    "在一定程度上", "从某种程度上", "在很大程度上", "某种意义上说", "不可否认的是"
+  ],
+  "academic_colloquialisms": [
+    "说白了", "拿捏", "头秃", "超级", "像人话", "砍掉一大半",
+    "答不上来硬答", "打多少折扣", "拼模型结构", "没什么可讲的", "数据这块",
+    "这块", "挺好的", "挺不错", "干脆", "搞定", "靠谱", "不靠谱",
+    "踩坑", "硬核", "吐槽", "安利", "种草", "内卷", "摆烂", "破防",
+    "拉满", "绝绝子", "YYDS", "这正是本文想探的"
+  ],
+  "abstract_high_freq": [
+    "本文旨在", "本文基于", "本文", "研究表明", "实验表明", "结果表明", "综上所述", "由此可见"
+  ],
+  "patterns": {
+    "tails": "[，,]\\s*(?:体现了|体现出|彰显了|彰显出|凸显了|凸显出|充分说明|充分体现|充分彰显|反映出|折射出|昭示着)",
+    "fake_contrast": "不是[^。！？；\\n]{1,24}而是|不是[^。！？；\\n]{1,24}[，,]是|并非[^。！？；\\n]{1,24}而是|不仅[^。！？；\\n]{1,24}更是|与其说[^。！？；\\n]{1,24}不如说|这(?:并非|不是)[^。！？；\\n]{1,24}[。！？；]\\s*而是",
+    "triad_chain": "(?:[\\u4e00-\\u9fffA-Za-z0-9_+.#-]{1,12}(?:\\s+[A-Za-z0-9_+.#-]{1,10})?、){2,}[\\u4e00-\\u9fffA-Za-z0-9_+.#-]{1,12}(?:\\s+[A-Za-z0-9_+.#-]{1,10})?",
+    "colon_list": "(?<![0-9A-Za-z])[:：][^。！？\\n]{2,80}、[^。！？\\n]{1,40}、",
+    "ordinal_groups": [
+      ["首先", "其次"],
+      ["第一，", "第二，"],
+      ["第一、", "第二、"],
+      ["第一是", "第二是"],
+      ["一是", "二是"],
+      ["1.", "2."]
+    ],
+    "bold_heading_stack": "^\\s*(?:[-*+]|\\d+[.、])?\\s*\\*\\*[^*\\n]{2,24}\\*\\*\\s*[：:]",
+    "inclusive_enum": "(?:包括|涵盖|涉及)[^。！？；\\n]{2,40}等(?:多个|多种|方面|环节|维度|要素)",
+    "para_lead_connectors": "^(?:此外|然而|因此|同时|与此同时|在此基础上|进一步来说|综上所述|总而言之|值得注意的是|需要指出的是|不仅如此|另外)[，,]",
+    "repeated_start_token": "^(本文|该系统|该平台|该方法|本研究|模型|系统|技术|数据)",
+    "timeline_chain": "首先[^。！？\\n]{2,60}然后[^。！？\\n]{2,60}(?:接着|随后|进而)[^。！？\\n]{2,60}最后",
+    "opening_cliches": "(?:近年来|随着[^，。\\n]{2,24}的(?:快速|迅速|不断|飞速|蓬勃)?发展|在当今[^，。\\n]{2,20}时代|随着人工智能)",
+    "ritual_bookends": "(?:本节将(?:重点)?(?:讨论|介绍|探讨)|在介绍[^，。\\n]{1,16}之前[，,]有必要|希望本文能|综上所述[，,]|由此可见[，,])",
+    "vague_attribution": "(?:有研究表明|研究表明|相关研究(?:指出|表明|显示)|许多专家认为|业内普遍认为|相关数据显示|大量实验证明)(?!\\s*(?:[（(]\\d{4}|\\[[\\d,\\s-]+\\]|\\d))",
+    "formulaic_challenge": "尽管取得了(?:上述|一定|显著)?(?:成果|进展|成效)[，,]但(?:仍|依然)?存在(?:一些|一定|诸多)?(?:局限性|不足|挑战)",
+    "floating_analysis": "[^。！？\\n]*(?:从而|进而)[^。！？\\n]*(?:从而|进而|最终)[^。！？\\n]*",
+    "false_range": "(?:从宏观到微观|从理论到实践|从底层到上层|从概念到落地|从线上到线下)",
+    "single_sentence_closer": "(?:具有重要(?:的)?(?:意义|价值)|具有良好的应用前景|为(?:后续|未来)研究提供了新(?:的)?思路|推动[^。！？\\n]{2,16}发展|希望本文[^。！？\\n]{2,24}|综上所述[^。！？\\n]{2,30})",
+    "citation_tracking_params": "(?:utm_source=|utm_medium=|utm_campaign=|oaicite|contentReference)",
+    "malformed_doi": "\\b10\\.(?:9999|0000|xxxx)/[^\\s)）]+|\\bDOI\\s*[:：]\\s*(?:10\\.(?:9999|0000|xxxx)/[^\\s)）]+|[^1\\s][^\\s)）]{3,})"
+  }
+}

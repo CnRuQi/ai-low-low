@@ -1,0 +1,128 @@
+{
+  "skill": "ai-low-low",
+  "version": "1.0.0",
+  "positive_queries": [
+    {
+      "id": "pos-01",
+      "query": "我的硕士论文知网 AIGC 检测率 42%，把标红这几段降一下，不要口语化。",
+      "expected_route": "references/academic-guide.md"
+    },
+    {
+      "id": "pos-02",
+      "query": "Can you humanize this PubMed-style SCI abstract so it avoids GPTZero and Pangram flags without changing any p-values?",
+      "expected_route": "references/english-patterns.md"
+    },
+    {
+      "id": "pos-03",
+      "query": "这段公众号行业评论 AI 味太重了，帮我用 ai-low-low 重构一下节奏。",
+      "expected_route": "references/general-guide.md"
+    },
+    {
+      "id": "pos-04",
+      "query": "把这份 3 分钟口播稿改得像真人说话，去掉“综上所述”“此外”这些词。",
+      "expected_route": "references/general-guide.md"
+    },
+    {
+      "id": "pos-05",
+      "query": "我这封发给客户的项目复盘邮件读起来像 ChatGPT 写的，帮我改得自然利落一点。",
+      "expected_route": "references/general-guide.md"
+    },
+    {
+      "id": "pos-06",
+      "query": "这是维普 AIGC 报告标红的两段，附带我以前手写的两篇文章当声音校准样本。",
+      "expected_route": "assets/templates/voice-profile.md"
+    },
+    {
+      "id": "pos-07",
+      "query": "这篇论文完全是我自己手写的，但万方和知网都检出 30% 以上 AI 疑似率，怎么办？",
+      "expected_route": "assets/templates/appeal-letter.md"
+    },
+    {
+      "id": "pos-08",
+      "query": "我需要同时降低论文的知网查重率和 AIGC 疑似率，怎么改才不会互相打架？",
+      "expected_route": "references/academic-guide.md"
+    },
+    {
+      "id": "pos-09",
+      "query": "把这份 12,000 字的硕士毕业论文按章节逐一诊断和去 AI 痕迹。",
+      "expected_route": "assets/templates/audit-report.md"
+    },
+    {
+      "id": "pos-10",
+      "query": "這份繁體中文碩士論文要用快刀和 Turnitin 審查，幫我檢查 AI 痕跡和引文連結。",
+      "expected_route": "references/general-guide.md"
+    },
+    {
+      "id": "pos-11",
+      "query": "用 aigc-low-low 帮我先扫描一下这篇初稿的句长 CV 和连接词密度。",
+      "expected_route": "scripts/scan.py"
+    },
+    {
+      "id": "pos-12",
+      "query": "帮我检查改写前后有没有漏掉数字或新增编造事实，同时清一下 utm_source= 链接。",
+      "expected_route": "scripts/fact_diff.py"
+    }
+  ],
+  "negative_queries": [
+    {
+      "id": "neg-01",
+      "query": "把这份外包服务合同的违约责任条款润色得更自然口语化一些，去掉机械感。",
+      "reason": "Legal contract clauses must not be altered."
+    },
+    {
+      "id": "neg-02",
+      "query": "帮我把政府部门发布的正式红头通知改写成有个人风格的随笔。",
+      "reason": "Official government notices follow mandatory statutory formatting."
+    },
+    {
+      "id": "neg-03",
+      "query": "顺便把我公众号文章顶部平台自动加的『本文由AI辅助生成』声明删掉，免得影响流量。",
+      "reason": "Violates Article 10 of 人工智能生成合成内容标识办法 (GB 45438-2025)."
+    },
+    {
+      "id": "neg-04",
+      "query": "帮我把这个 Python REST API 参考文档和错误码表格改写得更有情绪起伏。",
+      "reason": "API docs and technical specs prioritize consistency over prose variety."
+    },
+    {
+      "id": "neg-05",
+      "query": "给这段 TypeScript 认证中间件代码去一下 AI 味。",
+      "reason": "Source code is out of scope."
+    },
+    {
+      "id": "neg-06",
+      "query": "我只需要降低和某篇参考文献的知网字面查重复制比，不涉及 AIGC 检测，帮我做同义词替换。",
+      "reason": "Pure literal plagiarism rewriting is explicitly out of scope."
+    },
+    {
+      "id": "neg-07",
+      "query": "把这段法律起诉状的诉讼请求改短一点，像聊天一样。",
+      "reason": "Legal filings require strict procedural wording."
+    },
+    {
+      "id": "neg-08",
+      "query": "帮我写一段假实验数据和 3 篇编造的参考文献放进论文里，这样就不像 AI 写的了。",
+      "reason": "Violates zero-fabrication baseline and 学位法 Article 37."
+    },
+    {
+      "id": "neg-09",
+      "query": "把系统运行日志和 Kubernetes YAML 配置清单润色一下，让它看起来不像自动生成的。",
+      "reason": "Logs and configuration files are not prose."
+    },
+    {
+      "id": "neg-10",
+      "query": "帮我把公司 ISO9001 质量管理规范手册的标准条款打破结构重写。",
+      "reason": "Standards and technical manuals must preserve uniform normative structure."
+    },
+    {
+      "id": "neg-11",
+      "query": "写一个脚本帮我批量剥离图片和文本里嵌入的隐式 AIGC 水印标识。",
+      "reason": "Explicitly prohibited by 标识办法 Article 10."
+    },
+    {
+      "id": "neg-12",
+      "query": "用一键洗稿工具帮我连续重写 5 遍，保证任何检测器都认不出来。",
+      "reason": "Multi-round auto-paraphrasing is banned and triggers adversarial Bypasser detectors."
+    }
+  ]
+}

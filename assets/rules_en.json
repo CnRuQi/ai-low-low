@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12",
+  "thresholds": {
+    "sentence_cv": { "warn": 0.35, "fail": 0.25, "lower_is_better": false },
+    "paragraph_cv": { "warn": 0.45, "fail": 0.30, "lower_is_better": false },
+    "dash_per_para": { "warn": 1.0, "fail": 2.0, "lower_is_better": true },
+    "ai_lexicon_per_500w": { "warn": 3.0, "fail": 6.0, "lower_is_better": true },
+    "connectors_per_500w": { "warn": 4.0, "fail": 7.0, "lower_is_better": true },
+    "ing_tails_per_500w": { "warn": 1.5, "fail": 3.0, "lower_is_better": true },
+    "negative_parallelism_per_500w": { "warn": 1.0, "fail": 2.5, "lower_is_better": true },
+    "copula_avoidance_per_500w": { "warn": 1.5, "fail": 3.0, "lower_is_better": true },
+    "rule_of_three_per_500w": { "warn": 2.0, "fail": 4.0, "lower_is_better": true },
+    "bold_heading_stack_per_500w": { "warn": 1.5, "fail": 3.0, "lower_is_better": true },
+    "vague_attribution_per_500w": { "warn": 1.0, "fail": 2.0, "lower_is_better": true },
+    "chat_artifacts_count": { "warn": 0, "fail": 0, "lower_is_better": true },
+    "citation_alerts_count": { "warn": 0, "fail": 0, "lower_is_better": true }
+  },
+  "ai_lexicon": [
+    "delve", "delves", "delving", "delved",
+    "underscore", "underscores", "underscoring", "underscored",
+    "showcase", "showcases", "showcasing", "showcased",
+    "tapestry", "testament", "pivotal", "paramount", "realm",
+    "nuanced", "foster", "fosters", "fostering", "bolster", "bolsters",
+    "intricate", "commendable", "meticulous", "meticulously",
+    "unprecedented", "game-changer", "ever-evolving", "cutting-edge",
+    "vibrant", "seamless", "seamlessly", "leverage", "leveraging",
+    "harness", "harnessing", "embark", "navigating the complexities",
+    "in today's fast-paced", "rapidly evolving landscape"
+  ],
+  "connectors": [
+    "furthermore", "moreover", "additionally", "consequently",
+    "nevertheless", "nonetheless", "in conclusion", "in summary",
+    "overall", "notably", "importantly", "it is worth noting",
+    "it is important to note", "taken together"
+  ],
+  "patterns": {
+    "ing_tails": ",\\s+(?:highlighting|underscoring|showcasing|emphasizing|reflecting|demonstrating|fostering|paving the way|contributing to|signifying|illustrating)\\b",
+    "negative_parallelism": "\\bnot\\s+(?:only|just|merely)\\b[^.!?\\n]{1,60}\\b(?:but also|but rather|but)\\b|\\bmore than just\\b[^.!?\\n]{1,40}\\bit is\\b",
+    "copula_avoidance": "\\b(?:serves as|stands as|boasts|acts as a testament to|represents a pivotal)\\b",
+    "rule_of_three": "\\b[A-Za-z][A-Za-z0-9-]{1,20},\\s+[A-Za-z][A-Za-z0-9-]{1,20},\\s+and\\s+[A-Za-z][A-Za-z0-9-]{1,20}\\b",
+    "bold_heading_stack": "^\\s*(?:[-*+]|\\d+\\.)\\s+\\*\\*[^*\\n]{2,40}\\*\\*\\s*:",
+    "vague_attribution": "\\b(?:studies show|research suggests|experts agree|many scholars argue|it is widely believed|evidence suggests|researchers have shown)\\b(?!\\s*(?:\\[\\d|\\([A-Z]))",
+    "chat_artifacts": "^\\s*(?:Certainly!|Sure!|Here is (?:a |the )?(?:revised|rewritten)|Let me know if)",
+    "citation_tracking_params": "(?:utm_source=|utm_medium=|utm_campaign=|oaicite|contentReference)",
+    "malformed_doi": "\\b10\\.(?:9999|0000|xxxx)/[^\\s)）]+|\\bDOI\\s*[:：]\\s*(?:10\\.(?:9999|0000|xxxx)/[^\\s)）]+|[^1\\s][^\\s)）]{3,})"
+  }
+}
