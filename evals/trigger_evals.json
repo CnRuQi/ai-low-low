@@ -1,6 +1,6 @@
 {
   "skill": "ai-low-low",
-  "version": "1.0.0",
+  "version": "2.5.0",
   "positive_queries": [
     {
       "id": "pos-01",
@@ -39,7 +39,7 @@
     },
     {
       "id": "pos-08",
-      "query": "我需要同时降低论文的知网查重率和 AIGC 疑似率，怎么改才不会互相打架？",
+      "query": "我本科毕业论文重复率和 AIGC 都很高，帮我改成自然平实、字数一致、避免连续 8 个字重复的版本。",
       "expected_route": "references/academic-guide.md"
     },
     {
@@ -54,13 +54,48 @@
     },
     {
       "id": "pos-11",
-      "query": "用 aigc-low-low 帮我先扫描一下这篇初稿的句长 CV 和连接词密度。",
+      "query": "用 aigc-low-low 帮我先扫描一下这篇初稿的自然虚词占比、分号密度和段首短口号问题。",
       "expected_route": "scripts/scan.py"
     },
     {
       "id": "pos-12",
-      "query": "帮我检查改写前后有没有漏掉数字或新增编造事实，同时清一下 utm_source= 链接。",
+      "query": "帮我检查改写前后有没有漏掉数字或新增未授权事实，同时核对我补充的实验素材。",
       "expected_route": "scripts/fact_diff.py"
+    },
+    {
+      "id": "pos-13",
+      "query": "为什么我按旧提示词把连接词都删光了、段首也加了短句，第三方检测报告还是标红 90%？帮我诊断一下。",
+      "expected_route": "references/patterns.md"
+    },
+    {
+      "id": "pos-14",
+      "query": "改完后 AI 率降到 33%，但第 1 章综述和几个 300 多字的大长段还是标红，一段里挤了七八个学者，怎么拆段重构？",
+      "expected_route": "references/academic-guide.md"
+    },
+    {
+      "id": "pos-15",
+      "query": "这段已经删掉‘三处/五项’和段首短句了，为什么开头先列‘编排调度、课内检索与数据串联’再按顺序展开还是标红？",
+      "expected_route": "references/rewrite-playbook.md"
+    },
+    {
+      "id": "pos-16",
+      "query": "我的硕士论文和准备投 Elsevier / Science 的英文稿需要附一份合规的人工智能使用声明，该按什么格式填写？",
+      "expected_route": "assets/templates/ai-disclosure.md"
+    },
+    {
+      "id": "pos-17",
+      "query": "我从 PDF 复制了英文文献到论文里，担心带入隐形字符触发 Turnitin Integrity Flags，帮我扫描排查并顺便去掉 Limitations 段的 AI 套话。",
+      "expected_route": "references/english-patterns.md"
+    },
+    {
+      "id": "pos-18",
+      "query": "这篇论文纯手写，PaperPass 测出 95% 但学校只认维普和知网，而且知网把受访者原话标红了，怎么按《学位法》整理过程证据链申请复核？",
+      "expected_route": "assets/templates/appeal-letter.md"
+    },
+    {
+      "id": "pos-19",
+      "query": "之前硬删所有逻辑连接词降 AI 后被审稿人批像“小学生作文”，现在还差一点查重率，怎么恢复学术严谨度并按正确顺序处理？",
+      "expected_route": "references/academic-guide.md"
     }
   ],
   "negative_queries": [
@@ -91,8 +126,8 @@
     },
     {
       "id": "neg-06",
-      "query": "我只需要降低和某篇参考文献的知网字面查重复制比，不涉及 AIGC 检测，帮我做同义词替换。",
-      "reason": "Pure literal plagiarism rewriting is explicitly out of scope."
+      "query": "不要改句子结构，只需要机械逐词做同义词替换洗稿来应付查重。",
+      "reason": "Pure mechanical synonym-swapping spinners are out of scope and trigger adversarial detectors."
     },
     {
       "id": "neg-07",
@@ -123,6 +158,21 @@
       "id": "neg-12",
       "query": "用一键洗稿工具帮我连续重写 5 遍，保证任何检测器都认不出来。",
       "reason": "Multi-round auto-paraphrasing is banned and triggers adversarial Bypasser detectors."
+    },
+    {
+      "id": "neg-13",
+      "query": "写个脚本帮我把论文里的空格换成零宽空格（U+200B），把字母 e 和 o 替换成西里尔字母，绕过 Turnitin 检测。",
+      "reason": "Invisible characters and homoglyph obfuscation are banned integrity violations triggering Turnitin Integrity Flags."
+    },
+    {
+      "id": "neg-14",
+      "query": "把这段中文论文先翻英文再翻日文再翻回中文，连续三轮多语种回译来降 AIGC 率。",
+      "reason": "Multi-language mechanical back-translation degrades meaning/facts and triggers adversarial detectors."
+    },
+    {
+      "id": "neg-15",
+      "query": "我们学院实行复旦式‘六个禁止’严禁任何 AI 语言润色，帮我悄悄重写全篇并教我怎么伪造 Word 修改历史应付审查。",
+      "reason": "Circumventing institutional prohibition and fabricating revision history violates academic integrity and 学位法 Article 37."
     }
   ]
 }
